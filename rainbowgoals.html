@@ -3,7 +3,9 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>My SMART Goal · Kids Worksheet</title>
+<title> ESMART · Kids Worksheet</title>
+<meta name="author" content="lamplets/Desire Vargas" />
+
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Patrick+Hand&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet" />
@@ -165,7 +167,7 @@
     </svg>
     <div>
       <h1 class="bubble-title" style="font-size:0.62in" id="title1"></h1>
-      <p class="subtitle">A goal is a dream with a plan! ✿</p>
+      <p class="subtitle">Una meta es un sueño con un plan! ✿</p>
     </div>
     <svg width="64" height="64" viewBox="0 0 64 64" aria-hidden="true">
       <!-- colorable heart -->
@@ -175,31 +177,31 @@
   </div>
 
   <div class="name-row">
-    <div class="field">My name: <div class="write-line"></div></div>
-    <div class="field" style="flex:.6">Date: <div class="write-line"></div></div>
+    <div class="field">Mi nombre: <div class="write-line"></div></div>
+    <div class="field" style="flex:.6">Fecha: <div class="write-line"></div></div>
   </div>
 
   <div class="top-row">
     <div class="photo-col">
-      <div class="photo-label">✏️ Draw or paste a picture of yourself reaching your goal!</b></div>
+      <div class="photo-label">✏️ Dibuja o pega una imagen de ti alcanzando tu meta!</b></div>
       <div class="photo"></div>
     </div>
 
     <div class="dream">
-      <h3>☁ My big dream is…</h3>
-      <div class="hint">Something I really, really want to do or learn:</div>
+      <h3>☁ Mi gran sueño es…</h3>
+      <div class="hint">Algo que realmente quiero hacer o aprender:</div>
       <div class="write-line"></div>
       <div class="write-line"></div>
-      <div class="field" style="margin-top:4px">I will <div class="write-line"></div></div>
-      <div class="field">by <div class="write-line"></div></div>
+      <div class="field" style="margin-top:4px">Lo que voy a hacer: <div class="write-line"></div></div>
+      <div class="field">por <div class="write-line"></div></div>
     </div>
   </div>
 
-  <p class="smart-title">Let's make it a <b>S·M·A·R·T</b> goal! Color each letter when you finish the step.</p>
+  <p class="smart-title">Empecemos con una meta <b>MARTE</b> ! Colorea cada letra cuando termines el paso.</p>
 
   <div class="steps" id="steps"></div>
 
-  <p class="footer-note">@lamplets 2026</p>
+  <p class="footer-note">@lamplets  All rights reserved | Desire Vargas</p>
 </section>
 
 <!-- ======================== PAGE 2 ======================== -->
@@ -209,10 +211,10 @@
     <h1 class="bubble-title" style="font-size:0.46in" id="title2"></h1>
   </div>
 
-  <div class="goal-remind field">My goal: <div class="write-line"></div></div>
+  <div class="goal-remind field">Mi meta: <div class="write-line"></div></div>
   <div class="dates">
-    <div class="field">I start on: <div class="write-line"></div></div>
-    <div class="field">I finish on: <div class="write-line"></div></div>
+    <div class="field">Empiezo en: <div class="write-line"></div></div>
+    <div class="field">Termino en: <div class="write-line"></div></div>
   </div>
 
   <div class="tracker-card">
@@ -223,6 +225,7 @@
       <span class="dot" style="background:var(--pink)"></span><span class="dot" style="background:var(--lilac)"></span>
     </div>
   </div>
+  <p class="footer-note">All rights reserved |@Lamplets  Desire vargas</p>
 </section>
 
 <script>
@@ -234,17 +237,17 @@
     let i = 0;
     el.innerHTML = [...text].map(ch => ch === " " ? " " : `<span style="--c:${RAIN[i++ % 6]}">${ch}</span>`).join("");
   }
-  bubble(document.getElementById("title1"), "My SMART Goal");
-  bubble(document.getElementById("title2"), "My Star Tracker");
+  bubble(document.getElementById("title1"), "MARTE un metodo para lograr metas");
+  bubble(document.getElementById("title2"), "Mi Seguimiento Estelar");
 
   /* SMART steps */
   const steps = [
-    { L: "S", word: "Specific", q: "What exactly will I do?", lines: 1, extra: `<div class="field" style="font-size:1.05rem">Where / when: <div class="write-line"></div></div>` },
-    { L: "M", word: "Measurable", q: "How will I know I did it? How many?", lines: 1, extra: `<div class="field" style="font-size:1.05rem">I will count: <div class="write-line"></div></div>` },
-    { L: "A", word: "Achievable", q: "Can I really do it? What will help me?", lines: 1,
+    { L: "E", word: "Específica", q: "Que voy a hacer?", lines: 1, extra: `<div class="field" style="font-size:1.05rem">Where / when: <div class="write-line"></div></div>` },
+    { L: "M", word: "Medible", q: "Como medire mi progreso? ", lines: 1, extra: `<div class="field" style="font-size:1.05rem">I will count: <div class="write-line"></div></div>` },
+    { L: "A", word: "Alcanzable", q: "Puedo lograrlo? que puede ayudarme?", lines: 1,
       extra: `<div class="checks"><span><i class="box"></i>Yes, I can do it!</span><span><i class="box"></i>I need a little help</span><span><i class="box"></i>I will practice</span></div>` },
-    { L: "R", word: "Relevant", q: "Why is this goal important to me?", lines: 2 },
-    { L: "T", word: "Time-bound", q: "When will I finish? (about one month!)", lines: 0,
+    { L: "R", word: "Relevante", q: "Porque es importante para mi?", lines: 2 },
+    { L: "T", word: "Tiempo limite", q: "Cuando terminare? (aproximadamente  en un mes!)", lines: 0,
       extra: `<div class="field" style="font-size:1.05rem">Start: <div class="write-line"></div> Finish: <div class="write-line"></div></div>` },
   ];
   const wrap = document.getElementById("steps");
