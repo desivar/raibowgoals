@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>MARTE un metodo para lograr metas</title>
+<title>MARTE un método para lograr metas</title>
 <meta name="author" content="lamplets/Desire Vargas" />
 
 <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -167,7 +167,7 @@
     </svg>
     <div>
       <h1 class="bubble-title" style="font-size:0.62in" id="title1"></h1>
-      <p class="subtitle">Una meta es un sueno con un plan! ✿</p>
+      <p class="subtitle">Una meta es un sueño con un plan ✿</p>
     </div>
     <svg width="64" height="64" viewBox="0 0 64 64" aria-hidden="true">
       <!-- colorable heart -->
@@ -188,16 +188,16 @@
     </div>
 
     <div class="dream">
-      <h3>☁ Mi gran sueno es…</h3>
+      <h3>☁ Mi gran sueño es…</h3>
       <div class="hint">Algo que realmente quiero hacer o aprender:</div>
       <div class="write-line"></div>
       <div class="write-line"></div>
       <div class="field" style="margin-top:4px">Haré <div class="write-line"></div></div>
-      <div class="field">por <div class="write-line"></div></div>
+      <div class="field">Firma <div class="write-line"></div></div>
     </div>
   </div>
 
-  <p class="smart-title">Empieza con el metodo <b>M·A·R·T·E</b> llene de color cuando completes cada paso.</p>
+  <p class="smart-title">Empieza con el método <b>M·A·R·T·E</b> llene de color cuando completes cada paso.</p>
 
   <div class="steps" id="steps"></div>
 
@@ -213,8 +213,8 @@
 
   <div class="goal-remind field">Mi Meta: <div class="write-line"></div></div>
   <div class="dates">
-    <div class="field">Empiezo en: <div class="write-line"></div></div>
-    <div class="field">Termino en: <div class="write-line"></div></div>
+    <div class="field">Fecha de inicio: <div class="write-line"></div></div>
+    <div class="field">Fecha de finalización: <div class="write-line"></div></div>
   </div>
 
   <div class="tracker-card">
@@ -242,7 +242,7 @@
 
   /* SMART steps */
   const steps = [
-  { L: "M", word: "Medible", q: "¿Cómo sabré que lo logré?", lines: 1, extra: `<div class="field" style="font-size:1.05rem">Voy a contar: <div class="write-line"></div></div>` },
+  { L: "M", word: "Medible", q: "¿Cómo sabré que lo logré?", lines: 1, extra: `<div class="field" style="font-size:1.05rem">Voy a: <div class="write-line"></div></div>` },
   { L: "A", word: "Alcanzable", q: "¿De verdad puedo hacerlo? ¿Qué me ayudará?", lines: 1,
     extra: `<div class="checks"><span><i class="box"></i>¡Sí, puedo hacerlo!</span><span><i class="box"></i>Necesito un poco de ayuda</span><span><i class="box"></i>Voy a practicar</span></div>` },
   { L: "R", word: "Relevante", q: "¿Por qué esta meta es importante para mí?", lines: 2 },
@@ -296,7 +296,7 @@
   });
   let dayCount = 0;
   for (let w = 1; w <= 5; w++) {
-    tracker.insertAdjacentHTML("beforeend", `<div class="week-label" style="border-color:${weekLines[w - 1]}">Week ${w}</div>`);
+    tracker.insertAdjacentHTML("beforeend", `<div class="week-label" style="border-color:${weekLines[w - 1]}">Semana ${w}</div>`);
     for (let d = 1; d <= 7; d++) {
       dayCount++;
       tracker.insertAdjacentHTML("beforeend", dayCount <= totalDays
