@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>My SMART Goals Book · Front Cover</title>
+<meta name="author" content="Lamplets / Desire Vargas" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Patrick+Hand&display=swap" rel="stylesheet" />
+<style>
+  /* Same pastel palette as the worksheets */
+  :root {
+    --pink: #f4a3bd;   --pink-l: #ffe4ec;
+    --peach: #f7b98a;  --peach-l: #fff0e3;
+    --butter: #ecd06a; --butter-l: #fff9dc;
+    --mint: #8fd6aa;   --mint-l: #e6f8ec;
+    --sky: #8cc6f0;    --sky-l: #e5f3ff;
+    --lilac: #b9a0ee;  --lilac-l: #f1ebff;
+    --ink: #5b4a72;    --ink-soft: #7a6a8c;
+    --line: #d9cdea;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: #efe7f7; font-family: "Patrick Hand", "Comic Relief", "Comic Sans MS", cursive; color: var(--ink);
+    -webkit-print-color-adjust: exact; print-color-adjust: exact;
+  }
+  .display { font-family: "Fredoka", "Poppins", sans-serif; }
+
+
+  
+
+
+
+  /* ---------- SMART chips ---------- */
+  .smart { display: flex; gap: 6px; margin-top: 0.2in; flex-wrap: nowrap; justify-content: center; }
+  .chip {
+    display: flex; align-items: center; gap: 7px; background: #fff; border: 2.5px solid var(--c);
+    border-radius: 999px; padding: 3px 11px 3px 3px; font-size: 1.02rem;
+  }
+  .chip i {
+    font-style: normal; width: 26px; height: 26px; border-radius: 50%; background: var(--cl);
+    border: 2px solid var(--c); display: grid; place-items: center;
+    font-family: "Fredoka", "Poppins"; font-weight: 700; font-size: 1rem; color: var(--ink);
+  }
+
+  /* ---------- 3 B's ---------- */
+  .bees-title { margin-top: 0.32in; font-size: 1.05rem; letter-spacing: 3px; text-transform: uppercase;
+                font-family: "Fredoka", "Poppins"; font-weight: 600; color: var(--ink-soft);
+                display: flex; align-items: center; gap: 12px; }
+  .bees-title::before, .bees-title::after { content: ""; width: 60px; height: 2px; background: var(--line); border-radius: 2px; }
+  .bees { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; width: 100%; margin-top: 0.12in; }
+  .bee {
+    background: #fff; border: 3px solid var(--c); border-radius: 26px; padding: 14px 10px 14px;
+    text-align: center; position: relative; box-shadow: 0 6px 0 var(--cl);
+  }
+  .bee svg { width: 76px; height: 76px; display: block; margin: 0 auto 4px; }
+  .bee h3 { font-family: "Fredoka", "Poppins"; font-weight: 700; font-size: 1.55rem; letter-spacing: 2px; color: var(--ink); }
+  .bee p { font-size: 1.15rem; line-height: 1.15; color: var(--ink-soft); margin-top: 2px; }
+
+
+
+  /* ---------- Footer ---------- */
+ 
+</style>
+</head>
+<body>
+<section class="cover"
+  
+
+
+
+
+  <!-- SMART chips -->
+  <div class="smart">
+    <div class="chip" style="--c:var(--pink);--cl:var(--pink-l)"><i>S</i>Specific</div>
+    <div class="chip" style="--c:var(--peach);--cl:var(--peach-l)"><i>M</i>Measurable</div>
+    <div class="chip" style="--c:var(--butter);--cl:var(--butter-l)"><i>A</i>Achievable</div>
+    <div class="chip" style="--c:var(--mint);--cl:var(--mint-l)"><i>R</i>Relevant</div>
+    <div class="chip" style="--c:var(--sky);--cl:var(--sky-l)"><i>T</i>Time-bound</div>
+  </div>
+
+  <!-- 3 B's -->
+  <div class="bees-title">Believe · Belong · Become</div>
+  <div class="bees">
+    <div class="bee" style="--c:var(--butter);--cl:var(--butter-l)">
+      <!-- glowing lamp: faith / believing -->
+      <svg viewBox="0 0 66 66">
+        <circle cx="33" cy="30" r="24" fill="#fff9dc"/>
+        <g stroke="#ecd06a" stroke-width="3" stroke-linecap="round">
+          <line x1="33" y1="4" x2="33" y2="10"/><line x1="12" y1="13" x2="16" y2="17"/><line x1="54" y1="13" x2="50" y2="17"/>
+        </g>
+        <path d="M33 16 C40 25 42 30 42 34 a9 9 0 0 1 -18 0 C24 30 26 25 33 16Z" fill="#ffd98a" stroke="#f7b98a" stroke-width="2.5"/>
+        <path d="M33 26 C36 30 37 32 37 34 a4 4 0 0 1 -8 0 C29 32 30 30 33 26Z" fill="#fff4c2"/>
+        <rect x="20" y="44" width="26" height="9" rx="4.5" fill="#f7b98a"/>
+        <rect x="24" y="53" width="18" height="6" rx="3" fill="#ecd06a"/>
+      </svg>
+      <h3>BELIEVE</h3>
+      <p>in Jesus Christ</p>
+    </div>
+    <div class="bee" style="--c:var(--sky);--cl:var(--sky-l)">
+      <!-- meetinghouse with a heart: belonging -->
+      <svg viewBox="0 0 66 66">
+        <circle cx="33" cy="34" r="27" fill="#e5f3ff"/>
+        <path d="M33 4 L37 16 L29 16 Z" fill="#b9a0ee" stroke="#a98be8" stroke-width="2" stroke-linejoin="round"/>
+        <rect x="28" y="16" width="10" height="12" fill="#fff" stroke="#8cc6f0" stroke-width="2.5"/>
+        <path d="M12 36 L33 24 L54 36" fill="#fff" stroke="#8cc6f0" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+        <rect x="16" y="35" width="34" height="22" rx="3" fill="#fff" stroke="#8cc6f0" stroke-width="3"/>
+        <path d="M33 54 c-7-5-10-8-10-12 a4.5 4.5 0 0 1 10-2 a4.5 4.5 0 0 1 10 2 c0 4-3 7-10 12z" fill="#f4a3bd"/>
+      </svg>
+      <h3>BELONG</h3>
+      <p>to Jesus Christ and His Church</p>
+    </div>
+    <div class="bee" style="--c:var(--mint);--cl:var(--mint-l)">
+      <!-- growing flower: becoming -->
+      <svg viewBox="0 0 66 66">
+        <circle cx="33" cy="34" r="27" fill="#e6f8ec"/>
+        <path d="M33 60 V30" stroke="#78cf98" stroke-width="3.5" stroke-linecap="round"/>
+        <path d="M33 46 C24 46 18 40 18 34 C26 34 32 38 33 46Z" fill="#bfeccd" stroke="#78cf98" stroke-width="2.5" stroke-linejoin="round"/>
+        <path d="M33 52 C42 52 48 46 48 40 C40 40 34 44 33 52Z" fill="#bfeccd" stroke="#78cf98" stroke-width="2.5" stroke-linejoin="round"/>
+        <g fill="#ffc8d6" stroke="#f4a3bd" stroke-width="2">
+          <circle cx="33" cy="12" r="6"/><circle cx="42" cy="18" r="6"/><circle cx="39" cy="28" r="6"/>
+          <circle cx="27" cy="28" r="6"/><circle cx="24" cy="18" r="6"/>
+        </g>
+        <circle cx="33" cy="20" r="5.5" fill="#ffe08a" stroke="#ecd06a" stroke-width="2"/>
+      </svg>
+      <h3>BECOME</h3>
+      <p>more like Jesus Christ</p>
+    </div>
+  </div>
+
+
+
+  <!-- Footer -->
+  <div class="belongs">This book belongs to: <span class="line"></span></div>
+  <div class="credit">
+    <span class="dots"><span style="background:var(--pink)"></span><span style="background:var(--peach)"></span><span style="background:var(--butter)"></span></span>
+    <b>Lamplets</b> · Making SMART Goals Fun! · Desire Vargas
+    <span class="dots"><span style="background:var(--mint)"></span><span style="background:var(--sky)"></span><span style="background:var(--lilac)"></span></span>
+  </div>
+</section>
+
+<script>
+  // Rainbow bubble letters for "SMART"
+  const C = ["var(--pink)", "var(--peach)", "var(--butter)", "var(--mint)", "var(--sky)"];
+  document.getElementById("smartWord").innerHTML =
+    [..."SMART"].map((ch, i) => `<span style="--c:${C[i]}">${ch}</span>`).join("");
+</script>
+</body>
+</html>
