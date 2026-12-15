@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Articles of Faith Candy Tickets · Lamplets</title>
+<meta name="author" content="Lamplets / Desire Vargas" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Patrick+Hand&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --pink: #f4a3bd;   --pink-l: #ffe4ec;
+    --peach: #f7b98a;  --peach-l: #fff0e3;
+    --butter: #ecd06a; --butter-l: #fff9dc;
+    --mint: #8fd6aa;   --mint-l: #e6f8ec;
+    --sky: #8cc6f0;    --sky-l: #e5f3ff;
+    --lilac: #b9a0ee;  --lilac-l: #f1ebff;  --lilac-d: #a98be8;
+    --ink: #5b4a72;    --ink-soft: #7a6a8c;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { background: #efe7f7; color: var(--ink); font-family: "Patrick Hand", "Comic Relief", cursive;
+         -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .fd { font-family: "Fredoka", "Poppins", sans-serif; }
+
+  /* ---------- Letter page: 4 tickets ---------- */
+  @page { size: letter; margin: 0; }
+  .sheet { width: 8.5in; height: 11in; margin: 20px auto; background: #fff; padding: 0.45in 0.55in;
+           display: flex; flex-direction: column; justify-content: space-between;
+           box-shadow: 0 12px 30px -12px rgba(91,74,114,.35); }
+
+  /* ---------- Ticket ---------- */
+  .ticket {
+    --c: var(--lilac); --cl: var(--lilac-l);
+    width: 7.4in; height: 2.3in; position: relative; display: grid;
+    grid-template-columns: 1.05in 1fr 1.35in;
+    border: 2.5px solid var(--c); border-radius: 18px; background: #fff; overflow: hidden;
+  }
+  /* round notches where the stub tears off */
+  .ticket::before, .ticket::after {
+    content: ""; position: absolute; right: calc(1.35in - 13px); width: 26px; height: 26px; border-radius: 50%;
+    background: #fff; border: 2.5px solid var(--c); z-index: 3;
+  }
+  .ticket::before { top: -15px; }
+  .ticket::after  { bottom: -15px; }
+
+  /* left stub: serial number */
+  .stub { background: var(--cl); border-right: 2.5px dashed var(--c); display: flex; flex-direction: column;
+          align-items: center; justify-content: center; gap: 6px; }
+  .stub .no { writing-mode: vertical-rl; transform: rotate(180deg); font-size: 1.35rem; letter-spacing: 4px; color: var(--ink); }
+  .stub .no b { font-family: "Fredoka", "Poppins"; font-weight: 700; }
+  .stub svg { width: 26px; height: 26px; }
+  .stub .brand { font-family: "Fredoka", "Poppins"; font-weight: 600; font-size: .7rem; color: var(--ink-soft); letter-spacing: 1px; }
+
+  /* main body */
+  .body { padding: 14px 18px 12px; display: grid; grid-template-columns: 1fr auto; gap: 6px 14px; align-items: center; }
+  .eyebrow { font-family: "Fredoka", "Poppins"; font-weight: 600; font-size: .78rem; letter-spacing: 3px;
+             text-transform: uppercase; color: var(--ink-soft); }
+  .title { display: flex; align-items: center; gap: 12px; }
+  .title h2 { font-family: "Fredoka", "Poppins"; font-weight: 700; font-size: 1.75rem; line-height: 1; }
+  .num { width: 58px; height: 58px; border-radius: 50%; background: var(--cl); border: 3px solid var(--c);
+         display: grid; place-items: center; font-family: "Fredoka", "Poppins"; font-weight: 700; font-size: 1.7rem; flex: none; }
+  .pill { display: inline-block; margin-top: 6px; border: 2px solid var(--c); border-radius: 999px; padding: 1px 14px;
+          font-family: "Fredoka", "Poppins"; font-weight: 600; font-size: .9rem; letter-spacing: 2px; text-transform: uppercase; }
+  .candy { grid-row: span 2; text-align: center; }
+  .candy svg { width: 74px; height: 74px; display: block; margin: 0 auto 2px; }
+  .candy span { font-family: "Fredoka", "Poppins"; font-weight: 600; font-size: .95rem; line-height: 1.05; display: block; }
+  .price { grid-column: 1 / -1; display: flex; align-items: center; gap: 10px; background: var(--butter-l);
+           border: 2px solid var(--butter); border-radius: 14px; padding: 5px 12px; font-size: 1.12rem; }
+  .price b { font-family: "Fredoka", "Poppins"; font-weight: 600; }
+
+  /* right stub: barcode + redeem */
+  .redeem { border-left: 2.5px dashed var(--c); display: flex; align-items: center; justify-content: center; gap: 8px; padding: 10px 6px 10px 10px; position: relative; }
+  .scissors { position: absolute; left: -11px; top: 50%; transform: translateY(-50%) rotate(90deg); font-size: 15px; color: var(--c); background: #fff; line-height: 1; }
+  .barcode { display: flex; flex-direction: column; align-items: center; }
+  .barcode svg { height: 1.45in; width: auto; display: block; }
+  .barcode small { writing-mode: vertical-rl; font-family: "Fredoka", "Poppins"; font-size: .62rem; letter-spacing: 1px; color: var(--ink-soft); }
+  .redeem-text { writing-mode: vertical-rl; text-align: center; font-family: "Fredoka", "Poppins"; font-weight: 600;
+                 font-size: .78rem; letter-spacing: 2px; text-transform: uppercase; line-height: 1.25; }
+  .dots { display: flex; flex-direction: column; gap: 7px; }
+  .dots i { width: 13px; height: 13px; border-radius: 50%; display: block; }
+
+  @media print { body { background: none; } .sheet { margin: 0; box-shadow: none; } }
+</style>
+</head>
+<body>
+<div id="sheets"></div>
+
+<script>
+  /* ====== Edit these to change the tickets ====== */
+  const START_SERIAL = 1;                    // first ticket number
+  const LABEL = "Primary";                   // the pill under the title
+  const REDEEM = "Redeem at the<br>Bishop's Office";
+  /* ============================================== */
+
+  const THEMES = [
+    ["var(--lilac)", "var(--lilac-l)"], ["var(--sky)", "var(--sky-l)"], ["var(--mint)", "var(--mint-l)"],
+    ["var(--peach)", "var(--peach-l)"], ["var(--pink)", "var(--pink-l)"], ["var(--butter)", "var(--butter-l)"],
+  ];
+
+  // Code 39 barcode (real, scannable): n = narrow, w = wide; bar/space alternate, starting with a bar
+  const C39 = {
+    "0":"nnnwwnwnn","1":"wnnwnnnnw","2":"nnwwnnnnw","3":"wnwwnnnnn","4":"nnnwwnnnw","5":"wnnwwnnnn",
+    "6":"nnwwwnnnn","7":"nnnwnnwnw","8":"wnnwnnwnn","9":"nnwwnnwnn","A":"wnnnnwnnw","F":"nnwnwwnnn",
+    "-":"nwnnnnwnw","*":"nwnnwnwnn"
+  };
+  function barcodeSVG(text) {
+    const N = 2, W = 5, H = 60;            // narrow & wide widths, bar height (drawn sideways later)
+    let x = 0, rects = "";
+    for (const ch of "*" + text + "*") {
+      [...C39[ch]].forEach((e, i) => {
+        const w = e === "w" ? W : N;
+        if (i % 2 === 0) rects += `<rect x="${x}" y="0" width="${w}" height="${H}"/>`;
+        x += w;
+      });
+      x += N;                              // gap between characters
+    }
+    // rotate so the barcode runs top-to-bottom on the stub
+    return `<svg viewBox="0 0 ${H} ${x}" xmlns="http://www.w3.org/2000/svg">
+      <g transform="translate(${H} 0) rotate(90)" fill="#5b4a72">${rects}</g></svg>`;
+  }
+
+  const lollipop = c => `<svg viewBox="0 0 74 74">
+      <line x1="37" y1="44" x2="37" y2="72" stroke="#d9cdea" stroke-width="5" stroke-linecap="round"/>
+      <circle cx="37" cy="28" r="25" fill="#fff" stroke="${c}" stroke-width="3"/>
+      <path d="M37 28 m0 0 c4 -1 6 4 2 7 c-6 4 -14 -2 -12 -9 c3 -10 17 -12 23 -3 c7 10 0 24 -12 25 c-15 2 -26 -12 -23 -26 c4 -16 23 -23 36 -14"
+            fill="none" stroke="${c}" stroke-width="4" stroke-linecap="round"/>
+      <path d="M33 47 l4 5 4 -5" fill="none" stroke="${c}" stroke-width="2.5" stroke-linejoin="round"/>
+    </svg>`;
+  const star = c => `<svg viewBox="0 0 48 48"><path d="M24 5.5 L29.6 17 42.3 18.8 33.1 27.7 35.3 40.4 24 34.4 12.7 40.4 14.9 27.7 5.7 18.8 18.4 17Z" fill="#fff" stroke="${c}" stroke-width="3" stroke-linejoin="round"/></svg>`;
+
+  function ticket(n, serial) {
+    const [c, cl] = THEMES[(n - 1) % THEMES.length];
+    const s = String(serial).padStart(4, "0");
+    const code = `AF${String(n).padStart(2, "0")}-${s}`;
+    return `
+    <div class="ticket" style="--c:${c};--cl:${cl}">
+      <div class="stub">${star(c)}<div class="no">No. <b>${s}</b></div>${star(c)}<div class="brand">@lamplets</div></div>
+      <div class="body">
+        <div>
+          <div class="eyebrow">Candy ticket</div>
+          <div class="title"><div class="num">${n}</div><h2>Article<br>of Faith</h2></div>
+          <span class="pill" style="border-color:${c}">${LABEL}</span>
+        </div>
+        <div class="candy">${lollipop(c)}<span>Good for<br>1 candy</span></div>
+        <div class="price">🎤 <span><b>Price:</b> say Article of Faith ${n} from memory</span></div>
+      </div>
+      <div class="redeem">
+        <span class="scissors">✂</span>
+        <div class="barcode">${barcodeSVG(code)}<small>${code}</small></div>
+        <div class="redeem-text">${REDEEM}</div>
+        <div class="dots"><i style="background:var(--pink)"></i><i style="background:var(--sky)"></i><i style="background:var(--mint)"></i><i style="background:var(--butter)"></i></div>
+      </div>
+    </div>`;
+  }
+
+  // 13 Articles of Faith, 4 tickets per Letter page
+  let html = "", page = "";
+  for (let n = 1; n <= 13; n++) {
+    page += ticket(n, START_SERIAL + n - 1);
+    if (n % 4 === 0 || n === 13) { html += `<section class="sheet">${page}</section>`; page = ""; }
+  }
+  document.getElementById("sheets").innerHTML = html;
+</script>
+</body>
+</html>

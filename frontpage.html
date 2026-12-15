@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -27,10 +28,36 @@
   }
   .display { font-family: "Fredoka", "Poppins", sans-serif; }
 
+  /* ---------- US Letter cover ---------- */
+  @page { size: letter; margin: 0; }
+  .cover {
+    width: 8.5in; height: 11in; margin: 24px auto; position: relative; overflow: hidden;
+    background: #fff;
+    box-shadow: 0 18px 44px -16px rgba(91, 74, 114, .35);
+    display: flex; flex-direction: column; align-items: center;
+    padding: 0.45in 0.6in 0.42in;
+  }
+  .cover::before {           /* dashed notebook border */
+    content: ""; position: absolute; inset: 0.22in; border: 3px dashed #cdbff0; border-radius: 30px; pointer-events: none;
+  }
 
-  
+  /* ---------- Rainbow header ---------- */
+  .rainbow { width: 4.3in; display: block; margin-top: 0.05in; }
 
+  /* ---------- Title ---------- */
+  .title { text-align: center; margin-top: -0.12in; line-height: .95; }
+  .title .line1 { font-size: 0.95in; font-weight: 700; letter-spacing: 1px; }
+  .title .line1 span { color: #fff; -webkit-text-stroke: 5px var(--c); paint-order: stroke fill;
+                       filter: drop-shadow(0 5px 0 color-mix(in srgb, var(--c) 35%, white)); }
+  .title .line2 { font-size: 0.62in; font-weight: 700; color: var(--ink); margin-top: 0.06in; }
+  .title .line0 { font-size: 0.45in; font-weight: 700; color: var(--pink); margin-bottom: 0.02in; }
 
+  .subtitle {
+    margin-top: 0.16in; display: inline-flex; align-items: center; gap: 10px;
+    background: #fff; border: 2.5px solid var(--butter); border-radius: 999px; padding: 6px 22px;
+    font-size: 1.3rem; box-shadow: 0 4px 0 var(--butter-l);
+  }
+  .subtitle b { font-family: "Fredoka", "Poppins"; font-weight: 600; }
 
   /* ---------- SMART chips ---------- */
   .smart { display: flex; gap: 6px; margin-top: 0.2in; flex-wrap: nowrap; justify-content: center; }
@@ -58,27 +85,28 @@
   .bee h3 { font-family: "Fredoka", "Poppins"; font-weight: 700; font-size: 1.55rem; letter-spacing: 2px; color: var(--ink); }
   .bee p { font-size: 1.15rem; line-height: 1.15; color: var(--ink-soft); margin-top: 2px; }
 
-
-
-  /* ---------- Footer ---------- */
  
+
+  
 </style>
 </head>
 <body>
-<section class="cover"
-  
+<section class="cover">
+
+
+   
+    <!-- sparkles -->
+    <g>
+      <path d="M78 70 l5 13 13 5 -13 5 -5 13 -5-13 -13-5 13-5z" fill="#ecd06a"/>
+      <path d="M570 50 l4 10 10 4 -10 4 -4 10 -4-10 -10-4 10-4z" fill="#f4a3bd"/>
+      <path d="M600 150 l3 8 8 3 -8 3 -3 8 -3-8 -8-3 8-3z" fill="#8cc6f0"/>
+      <path d="M40 170 l3 8 8 3 -8 3 -3 8 -3-8 -8-3 8-3z" fill="#b9a0ee"/>
+      <circle cx="530" cy="110" r="4" fill="#8fd6aa"/><circle cx="110" cy="128" r="3.5" fill="#f7b98a"/>
+    </g>
+  </svg>
 
 
 
-
-  <!-- SMART chips -->
-  <div class="smart">
-    <div class="chip" style="--c:var(--pink);--cl:var(--pink-l)"><i>S</i>Specific</div>
-    <div class="chip" style="--c:var(--peach);--cl:var(--peach-l)"><i>M</i>Measurable</div>
-    <div class="chip" style="--c:var(--butter);--cl:var(--butter-l)"><i>A</i>Achievable</div>
-    <div class="chip" style="--c:var(--mint);--cl:var(--mint-l)"><i>R</i>Relevant</div>
-    <div class="chip" style="--c:var(--sky);--cl:var(--sky-l)"><i>T</i>Time-bound</div>
-  </div>
 
   <!-- 3 B's -->
   <div class="bees-title">Believe · Belong · Become</div>
@@ -129,16 +157,10 @@
     </div>
   </div>
 
-
+  
 
   <!-- Footer -->
-  <div class="belongs">This book belongs to: <span class="line"></span></div>
-  <div class="credit">
-    <span class="dots"><span style="background:var(--pink)"></span><span style="background:var(--peach)"></span><span style="background:var(--butter)"></span></span>
-    <b>Lamplets</b> · Making SMART Goals Fun! · Desire Vargas
-    <span class="dots"><span style="background:var(--mint)"></span><span style="background:var(--sky)"></span><span style="background:var(--lilac)"></span></span>
-  </div>
-</section>
+ 
 
 <script>
   // Rainbow bubble letters for "SMART"
