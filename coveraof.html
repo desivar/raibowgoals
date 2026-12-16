@@ -9,10 +9,10 @@
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Patrick+Hand&display=swap" rel="stylesheet" />
 <style>
   :root {
-    --pink: #f4a3bd;   --pink-l: #ffe4ec;
+    --pink: #d8b0bd;   --pink-l: #ffe4ec;
     --peach: #f7b98a;  --peach-l: #fff0e3;
-    --butter: #ecd06a; --butter-l: #fff9dc;
-    --mint: #8fd6aa;   --mint-l: #e6f8ec;
+    --butter: #ede9dc; --butter-l: #fff9dc;
+    --mint: #4fad73;   --mint-l: #e6f8ec;
     --sky: #8cc6f0;    --sky-l: #e5f3ff;
     --lilac: #b9a0ee;  --lilac-l: #f1ebff;
     --ink: #5b4a72;    --ink-soft: #7a6a8c;  --line: #d9cdea;
@@ -34,7 +34,7 @@
   .title .big { font-size: 1.05in; letter-spacing: 1px; }
   .title .big span { color: #fff; -webkit-text-stroke: 5px var(--c); paint-order: stroke fill;
                      filter: drop-shadow(0 5px 0 color-mix(in srgb, var(--c) 35%, white)); }
-  .title .sub { font-size: 0.56in; color: var(--ink); margin-top: 8px; }
+  .title .sub { font-size: 0.56in; color: var(--sky); margin-top: 8px; }
   .title .sub em { font-style: normal; color: var(--lilac); }
 
   .tagline { margin-top: 12px; background: #fff; border: 2.5px solid var(--butter); border-radius: 999px;
@@ -50,7 +50,7 @@
   .step { border: 3px solid var(--c); border-radius: 22px; padding: 10px 8px 12px; text-align: center; box-shadow: 0 5px 0 var(--cl); }
   .step svg { width: 54px; height: 54px; display: block; margin: 0 auto 2px; }
   .step h3 { font-family: "Fredoka", "Poppins"; font-weight: 700; font-size: 1.25rem; letter-spacing: 1px; }
-  .step p { font-size: 1.05rem; color: var(--ink-soft); line-height: 1.15; }
+  .step p { font-size: 1.05rem; color: var(--mint); line-height: 1.15; }
 
   .belongs { margin-top: auto; width: 100%; display: flex; align-items: flex-end; gap: 10px; font-size: 1.35rem; padding: 0 6px; }
   .belongs .line { flex: 1; border-bottom: 2.5px dotted var(--lilac); height: 30px; }
@@ -98,7 +98,7 @@
     <div class="big" id="big"></div>
     <div class="sub">13 Articles <em>of</em> Faith</div>
   </h1>
-  <div class="tagline"><b>1 week</b> · <b>1 article</b> · <b>1 candy</b> ✿</div>
+  <div class="tagline"><b>1 week</b> · <b>1 article</b> · <b>1 candy</b>🍬</div>
 
   <!-- 13-step winding path -->
   <div class="path"><svg viewBox="0 0 720 210" id="path" aria-hidden="true"></svg></div>
@@ -158,7 +158,7 @@
   svg += `<g transform="translate(50 160)">
       <path d="M0 -36 L10.6 -12.6 36 -9.8 17 7.6 22.2 32.8 0 20 -22.2 32.8 -17 7.6 -36 -9.8 -10.6 -12.6Z"
             fill="#fff9dc" stroke="#ecd06a" stroke-width="4" stroke-linejoin="round"/>
-      <text y="9" text-anchor="middle" font-family="Fredoka, Poppins" font-weight="700" font-size="13" fill="#5b4a72">YAY!</text></g>`;
+      <text y="9" text-anchor="middle" font-family="Fredoka, Poppins" font-weight="700" font-size="13" fill="#5b4a72">Yes!</text></g>`;
   document.getElementById("path").innerHTML = svg;
 </script>
 </body>

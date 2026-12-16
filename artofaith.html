@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Articles of Faith cards</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/fraunces@5/index.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/andika@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/andika@5/700.css">
+
+<script>
+/* =====================================================================
+   1. EDIT HERE: settings and labels
+   For a Spanish version, save a copy of this file and translate the
+   labels below plus the text of each card.
+   ===================================================================== */
+const SETTINGS = {
+  showArticleText: true,   // false = hide the official text and show only the link
+  brand: "Lamplets"
+};
+
+const LABELS = {
+  cardName: "Article of Faith",
+  meaning: "What it means",
+  words: "Words to know",
+  link: "Read it in the scriptures",
+  previous: "Previous",
+  next: "Next",
+  choose: "Choose a card",
+  printOne: "Print this card",
+  printAll: "Print all 13"
+};
+
+const SCRIPTURE_URL = "https://www.churchofjesuschrist.org/study/scriptures/pgp/a-of-f/1?lang=eng";
+
+/* =====================================================================
+   2. EDIT HERE: one block per card
+   title    short name for the card
+   article  the Article of Faith
+   meaning  your explanation (each "quoted line" is one paragraph)
+   words    words to know: ["word", "simple meaning"]
+   image    optional picture, e.g. "https://res.cloudinary.com/..."
+   soft     pastel color behind the lanterns
+   deep     darker color for the title and headings
+   ===================================================================== */
+const CARDS = [
+  {
+    title: "The Godhead",
+    article: "We believe in God, the Eternal Father, and in His Son, Jesus Christ, and in the Holy Ghost.",
+    meaning: [
+      "Heavenly Father, Jesus Christ, and the Holy Ghost are three separate beings. They work together as one team to help us.",
+      "Heavenly Father is the Father of our spirits. Jesus is our Savior. The Holy Ghost helps us feel what is true."
+    ],
+    words: [["Eternal", "without beginning or end"]],
+    image: "", soft: "#dbe9fb", deep: "#2c5a94"
+  },
+  {
+    title: "My own choices",
+    article: "We believe that men will be punished for their own sins, and not for Adam’s transgression.",
+    meaning: [
+      "Adam and Eve made a choice in the Garden of Eden. We are not blamed for what they did.",
+      "Each of us is responsible for our own choices. When we choose wrong, Jesus Christ makes it possible to repent and try again."
+    ],
+    words: [["Men", "here it means all people"], ["Transgression", "breaking a law or rule"]],
+    image: "", soft: "#dcf1e0", deep: "#2b6b45"
+  },
+  {
+    title: "Jesus saves us",
+    article: "We believe that through the Atonement of Christ, all mankind may be saved, by obedience to the laws and ordinances of the Gospel.",
+    meaning: [
+      "Jesus suffered for our sins, died, and lived again. He did it because He loves every person.",
+      "Because of Him, everyone can be forgiven and live with Heavenly Father again. We do our part by following Him and keeping His commandments."
+    ],
+    words: [["Atonement", "what Jesus did so we can return to God"], ["Ordinances", "sacred acts, like baptism"]],
+    image: "", soft: "#fbdfe3", deep: "#9a3550"
+  },
+  {
+    title: "First steps to follow Jesus",
+    article: "We believe that the first principles and ordinances of the Gospel are: first, Faith in the Lord Jesus Christ; second, Repentance; third, Baptism by immersion for the remission of sins; fourth, Laying on of hands for the gift of the Holy Ghost.",
+    meaning: [
+      "These are four steps, in order. First, we trust Jesus. Second, we repent, which means we change and do better.",
+      "Third, we are baptized, as Jesus was. Fourth, we are given the gift of the Holy Ghost to guide us every day."
+    ],
+    words: [["Immersion", "going all the way under the water"], ["Remission", "forgiveness"]],
+    image: "", soft: "#d5f0f2", deep: "#1d6570"
+  },
+  {
+    title: "Called by God",
+    article: "We believe that a man must be called of God, by prophecy, and by the laying on of hands by those who are in authority, to preach the Gospel and administer in the ordinances thereof.",
+    meaning: [
+      "People do not choose for themselves to act in God’s name. God calls them, and He tells His leaders whom to call.",
+      "Then someone with authority from God places their hands on the person’s head and gives them a blessing to do that work."
+    ],
+    words: [["Prophecy", "a message from God"], ["Authority", "permission to act for God"], ["Administer", "to perform or give"]],
+    image: "", soft: "#e6e0f8", deep: "#5a4396"
+  },
+  {
+    title: "The Church Jesus started",
+    article: "We believe in the same organization that existed in the Primitive Church, namely, apostles, prophets, pastors, teachers, evangelists, and so forth.",
+    meaning: [
+      "When Jesus lived on the earth, He started His Church. He called apostles and other leaders to teach and care for people.",
+      "His Church today is organized in the same way, with a prophet, apostles, and teachers who help us follow Him."
+    ],
+    words: [["Primitive", "here it means first, or earliest"], ["Pastors", "leaders who care for the people, like bishops"], ["Evangelists", "here it means patriarchs, who give special blessings"]],
+    image: "", soft: "#fde6d2", deep: "#934a1b"
+  },
+  {
+    title: "Gifts from the Spirit",
+    article: "We believe in the gift of tongues, prophecy, revelation, visions, healing, interpretation of tongues, and so forth.",
+    meaning: [
+      "Heavenly Father gives His children special gifts through the Holy Ghost. He gives them so that we can help and bless each other.",
+      "Not everyone has the same gift. Some people learn languages to teach the gospel. Some have great faith to heal or be healed."
+    ],
+    words: [["Tongues", "languages"], ["Revelation", "truth that God tells or shows us"], ["Interpretation", "explaining what something means"]],
+    image: "", soft: "#fbe0f1", deep: "#8d3673"
+  },
+  {
+    title: "The word of God",
+    article: "We believe the Bible to be the word of God as far as it is translated correctly; we also believe the Book of Mormon to be the word of God.",
+    meaning: [
+      "The Bible and the Book of Mormon both teach us about Jesus Christ. We read them to learn what God wants us to know.",
+      "The Bible was copied and changed into new languages many times, and some parts were lost or changed. The Book of Mormon helps us understand it better."
+    ],
+    words: [["Translated", "changed from one language to another"]],
+    image: "", soft: "#e3eecb", deep: "#4c6420"
+  },
+  {
+    title: "God still speaks",
+    article: "We believe all that God has revealed, all that He does now reveal, and we believe that He will yet reveal many great and important things pertaining to the Kingdom of God.",
+    meaning: [
+      "God spoke to prophets long ago. He speaks to a living prophet today. He will keep teaching us new things in the future.",
+      "He can guide you too, when you pray, listen, and read the scriptures."
+    ],
+    words: [["Reveal", "to make something known"], ["Pertaining to", "about"]],
+    image: "", soft: "#d8e6f3", deep: "#34587a"
+  },
+  {
+    title: "Jesus will come again",
+    article: "We believe in the literal gathering of Israel and in the restoration of the Ten Tribes; that Zion (the New Jerusalem) will be built upon the American continent; that Christ will reign personally upon the earth; and, that the earth will be renewed and receive its paradisiacal glory.",
+    meaning: [
+      "God is bringing His people together from all over the world. We help when we share the gospel.",
+      "One day Jesus will come back and be our King. A holy city will be built, and the earth will be beautiful and full of peace."
+    ],
+    words: [["Literal", "real, truly happening"], ["Israel", "God’s covenant people"], ["Zion", "a holy place where people love God and each other"], ["Paradisiacal", "like paradise, as in the Garden of Eden"]],
+    image: "", soft: "#d6f1e8", deep: "#1f6753"
+  },
+  {
+    title: "Free to worship",
+    article: "We claim the privilege of worshiping Almighty God according to the dictates of our own conscience, and allow all men the same privilege, let them worship how, where, or what they may.",
+    meaning: [
+      "We want to be free to pray and worship God in the way we believe is right.",
+      "We want everyone else to have that freedom too. We can be kind and respectful to friends who believe differently."
+    ],
+    words: [["Privilege", "a special right"], ["Dictates", "what something tells us to do"], ["Conscience", "the feeling inside that tells right from wrong"]],
+    image: "", soft: "#eadff5", deep: "#6c3f8f"
+  },
+  {
+    title: "Good citizens",
+    article: "We believe in being subject to kings, presidents, rulers, and magistrates, in obeying, honoring, and sustaining the law.",
+    meaning: [
+      "Every country has leaders and laws. Good laws keep people safe and help us live together.",
+      "We follow Jesus by obeying the law, showing respect, and helping to make our community a better place."
+    ],
+    words: [["Subject to", "willing to follow the rules of"], ["Magistrates", "judges and other officers of the law"], ["Sustaining", "supporting"]],
+    image: "", soft: "#fae3da", deep: "#93432f"
+  },
+  {
+    title: "Looking for the good",
+    article: "We believe in being honest, true, chaste, benevolent, virtuous, and in doing good to all men; indeed, we may say that we follow the admonition of Paul—We believe all things, we hope all things, we have endured many things, and hope to be able to endure all things. If there is anything virtuous, lovely, or of good report or praiseworthy, we seek after these things.",
+    meaning: [
+      "This is how followers of Jesus try to live. We tell the truth, keep our thoughts and actions clean, and are kind to everyone.",
+      "We keep going when things are hard. We look for good things in books, music, friends, and the world around us."
+    ],
+    words: [["Chaste", "clean and pure"], ["Benevolent", "kind and generous"], ["Virtuous", "good in thoughts and actions"], ["Admonition", "strong advice"], ["Endure", "to keep going"]],
+    image: "", soft: "#dfe3fa", deep: "#414d9c"
+  }
+];
+</script>
+
+<style>
+  :root { --ink:#2d2f4a; --gold:#ffd166; --vine:#6f9b76; --soft:#dbe9fb; --deep:#2c5a94; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:#f5f7fb; color:var(--ink); font:1.0625rem/1.6 "Andika",Verdana,sans-serif; }
+
+  /* ---------- the card ---------- */
+  .deck { padding:16px 12px 8px; }
+  .card { max-width:620px; margin:0 auto; background:#fff; border-radius:28px; overflow:hidden; border:3px solid var(--soft); }
+  .lights { display:block; width:100%; background:var(--soft); }
+  .inside { padding:18px 24px 22px; }
+  .name { margin:0; font-size:1rem; color:var(--deep); }
+  .card h2 { margin:0 0 14px; font:650 clamp(1.75rem,7vw,2.4rem)/1.12 "Fraunces Variable",Georgia,serif; color:var(--deep); text-wrap:balance; }
+  .picture { display:block; width:100%; max-height:260px; object-fit:contain; margin:0 0 16px; }
+  .article { margin:0; font:450 1.3rem/1.5 "Fraunces Variable",Georgia,serif; }
+  .article.long { font-size:1.14rem; }
+  .source { display:inline-block; margin:8px 0 0; padding:4px 0; font-size:.95rem; color:var(--deep); }
+  .card h3 { margin:20px 0 4px; font:650 1.25rem/1.3 "Fraunces Variable",Georgia,serif; color:var(--deep); }
+  .card p.say { margin:0 0 8px; }
+  dl { margin:0; }
+  dl div { margin:0 0 3px; }
+  dt, dd { display:inline; margin:0; }
+  dt { font-weight:700; }
+  .brand { margin:18px 0 0; font:600 1rem "Fraunces Variable",Georgia,serif; color:var(--deep); text-align:right; }
+
+  /* ---------- buttons under the card ---------- */
+  .tools { max-width:620px; margin:0 auto; padding:8px 12px 28px; display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+  .tools select { grid-column:1/-1; }
+  button, select { min-height:48px; width:100%; padding:8px 14px; border-radius:14px; border:2px solid #c9cfe0; background:#fff; color:var(--ink); font:inherit; cursor:pointer; }
+  button:hover:not(:disabled) { border-color:var(--ink); }
+  button:disabled { opacity:.45; cursor:default; }
+  button.main { background:var(--ink); border-color:var(--ink); color:#fff; }
+  :focus-visible { outline:3px solid #2c5a94; outline-offset:2px; }
+
+  /* ---------- printing: white background, one card per page ---------- */
+  @page { margin:.5in; }
+  @media print {
+    body { background:#fff; }
+    .tools, .source { display:none; }
+    .deck { padding:0; }
+    .card { max-width:none; break-inside:avoid; break-after:page; print-color-adjust:exact; -webkit-print-color-adjust:exact; }
+    .card:last-child { break-after:auto; }
+    .lights { background:#fff; }
+    .inside { padding:10px 34px 24px; }
+  }
+</style>
+</head>
+<body>
+
+<main class="deck" id="deck"></main>
+
+<nav class="tools" id="tools">
+  <select id="choose"></select>
+  <button id="previous"></button>
+  <button id="next"></button>
+  <button id="printOne" class="main"></button>
+  <button id="printAll"></button>
+</nav>
+
+<script>
+/* =====================================================================
+   3. NO NEED TO EDIT below this line
+   ===================================================================== */
+const $ = id => document.getElementById(id);
+let current = 0;
+
+function el(tag, className, text) {
+  const node = document.createElement(tag);
+  if (className) node.className = className;
+  if (text) node.textContent = text;
+  return node;
+}
+
+// A vine with one lantern per card. Lanterns are lit up to the current card.
+function lanterns(index) {
+  const total = CARDS.length, big = 112, width = 640, edge = 14;
+  const small = (width - edge * 2 - big) / (total - 1);
+  const vineY = x => 16 + 26 * Math.sin(Math.PI * x / width);
+  let x = edge, out = "";
+  for (let i = 0; i < total; i++) {
+    const on = i === index, w = on ? big : small, cx = x + w / 2, s = on ? 1 : 0.34;
+    const lit = i <= index, drop = on ? 14 : 12 + (i % 2) * 12, top = vineY(cx) + drop;
+    out += `<path d="M${cx} ${vineY(cx)}V${top + 4}" stroke="#6f9b76" stroke-width="2.5"/>
+      <g transform="translate(${cx} ${top}) scale(${s})">
+        <circle cy="5" r="7" fill="none" stroke="${CARDS[index].deep}" stroke-width="5"/>
+        <path d="M-25 26Q-20 12 0 12T25 26Z" fill="${CARDS[index].deep}"/>
+        <path d="M-31 28H31L38 92Q38 98 32 98H-32Q-38 98 -38 92Z" fill="${lit ? "#ffd166" : "#fff"}" stroke="${CARDS[index].deep}" stroke-width="${on ? 5 : 8}" stroke-linejoin="round"/>
+        <path d="M-24 98H24V106H-24Z" fill="${CARDS[index].deep}"/>
+        ${on ? `<text y="80" text-anchor="middle" font-family="'Fraunces Variable',Georgia,serif" font-weight="700" font-size="46" fill="#2d2f4a">${i + 1}</text>` : ""}
+      </g>`;
+    x += w;
+  }
+  let vine = "M0 16", leaves = "";
+  for (let p = 16; p <= width; p += 16) vine += `L${p} ${vineY(p).toFixed(1)}`;
+  for (let p = 24, k = 0; p < width; p += 37, k++)
+    leaves += `<ellipse cx="${p}" cy="${vineY(p) + (k % 2 ? 6 : -6)}" rx="9" ry="4.5" transform="rotate(${k % 2 ? 35 : -35} ${p} ${vineY(p)})" fill="#8fb894"/>`;
+  return `<svg class="lights" viewBox="0 0 ${width} 176" aria-hidden="true"><path d="${vine}" fill="none" stroke="#6f9b76" stroke-width="5" stroke-linecap="round"/>${leaves}${out}</svg>`;
+}
+
+function makeCard(index) {
+  const data = CARDS[index];
+  const card = el("article", "card");
+  card.style.setProperty("--soft", data.soft);
+  card.style.setProperty("--deep", data.deep);
+  card.innerHTML = lanterns(index);
+
+  const inside = el("div", "inside");
+  inside.append(el("p", "name", `${LABELS.cardName} ${index + 1}`), el("h2", "", data.title));
+
+  if (data.image) {
+    const picture = el("img", "picture");
+    picture.src = data.image;
+    picture.alt = data.title;
+    inside.append(picture);
+  }
+  if (SETTINGS.showArticleText)
+    inside.append(el("p", "article" + (data.article.length > 230 ? " long" : ""), data.article));
+
+  const link = el("a", "source", LABELS.link);
+  link.href = `${SCRIPTURE_URL}&id=p${index + 1}#p${index + 1}`;
+  link.target = "_blank";
+  link.rel = "noopener";
+  inside.append(link, el("h3", "", LABELS.meaning));
+  data.meaning.forEach(text => inside.append(el("p", "say", text)));
+
+  if (data.words.length) {
+    const list = el("dl");
+    data.words.forEach(([word, simple]) => {
+      const row = el("div");
+      row.append(el("dt", "", word + ": "), el("dd", "", simple));
+      list.append(row);
+    });
+    inside.append(el("h3", "", LABELS.words), list);
+  }
+  if (SETTINGS.brand) inside.append(el("p", "brand", SETTINGS.brand));
+  card.append(inside);
+  return card;
+}
+
+function show(index) {
+  current = Math.min(Math.max(index, 0), CARDS.length - 1);
+  $("deck").replaceChildren(makeCard(current));
+  $("choose").value = current;
+  $("previous").disabled = current === 0;
+  $("next").disabled = current === CARDS.length - 1;
+}
+function go(index) {
+  show(index);
+  try { history.replaceState(null, "", "#" + (current + 1)); } catch (e) {}
+  window.scrollTo(0, 0);
+}
+const fromAddress = () => (parseInt(location.hash.slice(1), 10) || 1) - 1;
+
+CARDS.forEach((card, i) => $("choose").add(new Option(`${i + 1}. ${card.title}`, i)));
+$("choose").setAttribute("aria-label", LABELS.choose);
+["previous", "next", "printOne", "printAll"].forEach(id => $(id).textContent = LABELS[id]);
+$("choose").onchange = e => go(Number(e.target.value));
+$("previous").onclick = () => go(current - 1);
+$("next").onclick = () => go(current + 1);
+$("printOne").onclick = () => window.print();
+$("printAll").onclick = async () => {
+  $("deck").replaceChildren(...CARDS.map((_, i) => makeCard(i)));
+  await Promise.all([...document.images].map(img => img.decode().catch(() => {})));
+  window.print();
+};
+window.addEventListener("afterprint", () => show(current));
+window.addEventListener("hashchange", () => show(fromAddress()));
+show(fromAddress());
+</script>
+</body>
+</html>
